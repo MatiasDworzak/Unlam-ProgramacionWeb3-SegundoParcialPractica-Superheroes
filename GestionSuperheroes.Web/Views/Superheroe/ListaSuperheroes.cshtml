@@ -1,0 +1,35 @@
+﻿@using GestionSuperheroes.Web.Entidades
+@model List<Superheroe>
+
+<form method="post" asp-action="FiltrarPorUniverso">
+    <div class="form-group">
+        <label for="universoSelect">Filtrar por universo:</label>
+        <select id="universoSelect" name="IdUniverso" class="form-control">
+            @foreach ( Universo universo in ViewBag.Universos)
+            {
+                <option value="@universo.IdUniverso">@universo.NombreUniverso</option>
+            }
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Filtrar</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Universo</th>
+            <th>Accion</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var superheroe in Model)
+        {
+            <tr>
+                <td>@superheroe.NombreSuperheroe</td>
+                <td>@superheroe.IdUniversoNavigation.NombreUniverso</td>
+                <td><a asp-controller="Superheroe" asp-action="EliminarSuperheroe" asp-route-idSuperheroe="@superheroe.IdSuperheroe">Eliminar</a></td>
+            </tr>
+        }
+    </tbody>
+</table> 

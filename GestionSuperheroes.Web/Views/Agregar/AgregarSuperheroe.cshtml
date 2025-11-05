@@ -1,0 +1,21 @@
+﻿@using GestionSuperheroes.Web.Entidades
+@model SuperheroeViewModel
+
+<form asp-action="AgregarSuperheroe" method="post">
+    <div class="form-group">
+        <label for="NombreCompleto">Nombre del superheroe</label>
+        <input type="text" class="form-control" id="NombreCompleto" asp-for="NombreSuperheroe" />
+    </div>
+    <div class="form-group">
+        <label for="NombreUniverso">Universo</label>
+        <select class="form-control" id="Universo" asp-for="IdUniverso">
+            <option selected disabled value="">Seleccionar universo</option>
+
+            @foreach (Universo universo in Model.UniversosDisponibles)
+            {
+                <option value="@universo.IdUniverso">@universo.NombreUniverso</option>
+            }
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Agregar</button>
+</form>
